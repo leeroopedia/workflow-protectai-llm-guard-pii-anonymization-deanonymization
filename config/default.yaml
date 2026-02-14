@@ -1,0 +1,56 @@
+# PII Anonymization & Deanonymization Pipeline Configuration
+# ===========================================================
+#
+# This file configures the end-to-end PII anonymization pipeline.
+# Copy this file and customize for your use case.
+
+# Anonymization settings
+anonymization:
+  # Use realistic fake data instead of [REDACTED_*] placeholders.
+  # Faker mode produces more natural LLM responses but is slightly slower.
+  use_faker: false
+
+  # Minimum confidence score for entity detection (0.0 - 1.0).
+  # Lower = catches more PII but may produce false positives.
+  # Higher = fewer false positives but may miss some PII.
+  threshold: 0.5
+
+  # Use ONNX runtime for faster NER model inference.
+  # Requires: pip install optimum[onnxruntime]
+  use_onnx: false
+
+  # Language for entity detection: "en" (English) or "zh" (Chinese).
+  language: "en"
+
+  # PII entity types to detect. If empty, uses the default set.
+  # Available types include:
+  #   CREDIT_CARD, CRYPTO, EMAIL_ADDRESS, IBAN_CODE, IP_ADDRESS,
+  #   PERSON, PHONE_NUMBER, US_SSN, US_BANK_NUMBER, CREDIT_CARD_RE,
+  #   UUID, EMAIL_ADDRESS_RE, US_SSN_RE
+  entity_types: []
+
+  # Custom names to always anonymize (e.g., internal project names).
+  hidden_names: []
+
+  # Names to allow through without anonymizing (e.g., public figures).
+  allowed_names: []
+
+  # Text to prepend to the sanitized prompt.
+  preamble: ""
+
+# Deanonymization settings
+deanonymization:
+  # Strategy for matching placeholders in LLM output.
+  # Options:
+  #   exact                - Exact string match (fastest, default)
+  #   case_insensitive     - Handles case changes by the LLM
+  #   fuzzy                - Handles slight LLM modifications to placeholders
+  #   combined_exact_fuzzy - Tries exact first, then fuzzy (most robust)
+  matching_strategy: "exact"
+
+# LLM settings
+llm:
+  model: "gpt-3.5-turbo"
+  temperature: 0.0
+  max_tokens: 512
+  system_message: "You are a helpful assistant."

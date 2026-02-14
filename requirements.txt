@@ -1,0 +1,11 @@
+# Core dependency - LLM Guard framework
+llm-guard>=0.3.0
+
+# LLM client (optional - only needed if calling an LLM)
+openai>=1.0.0
+
+# Configuration
+PyYAML>=6.0
+
+# Testing
+pytest>=7.0.0
